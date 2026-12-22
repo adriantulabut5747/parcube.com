@@ -20,6 +20,7 @@
     label = 'A 3D cube',
     onUserMove = undefined,
     onView = undefined,
+    onFallback = undefined,
   }: {
     n?: number;
     cube?: Cube;
@@ -33,6 +34,7 @@
     label?: string;
     onUserMove?: (m: Move) => void;
     onView?: (v: CubeView) => void;
+    onFallback?: () => void;
   } = $props();
 
   let canvas = $state<HTMLCanvasElement>();
@@ -43,7 +45,7 @@
   const isoPolys = $derived(fallbackCube && !turnable ? iso(fallbackCube, settings.colors, { cx: 100, cy: 104, s: 64, shadeSides: true, colorMap, greyed }) : null);
 
   onMount(() => {
-    if (!webglAvailable()) { fallback = true; fallbackCube = cube ?? new Cube(n); return; }
+    if (!webglAvailable()) { fallback = true; fallbackCube = cube ?? new Cube(n); onFallback?.(); return; }
     try {
       const v = new CubeView(canvas!, {
         n, colors: [...settings.colors], finish: settings.finish, lite: settings.lite, letters: settings.letters,
@@ -56,6 +58,7 @@
     } catch {
       fallback = true;
       fallbackCube = cube ?? new Cube(n);
+      onFallback?.();
     }
     return () => view?.dispose();
   });

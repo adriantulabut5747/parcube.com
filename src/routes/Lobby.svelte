@@ -31,6 +31,7 @@
   let celebrate = $state(0);
   let teach = $state<{ stages: Stage[]; si: number; ci: number; playing: boolean } | null>(null);
   let note = $state('');
+  let no3d = $state(false);
 
   const n = $derived(settings.puzzle);
   const SIZES = [2, 3, 4, 5, 6, 7];
@@ -298,9 +299,9 @@
     <div class="glow" style="inset: 6% -10%"></div>
     <div class="canvas" class:cheer={celebrate > 0}>
       {#key celebrate}<span class="ring" aria-hidden="true"></span>{/key}
-      <Cube3D {n} label="{n}x{n} cube" {onView} {onUserMove} />
+      <Cube3D {n} label="{n}x{n} cube" {onView} {onUserMove} onFallback={() => { no3d = true; note = t('lobby.no3d'); }} />
     </div>
-    <Hint id="lobby" text={t('lobby.hint1')} sub={t('lobby.hint2')} />
+    {#if !no3d}<Hint id="lobby" text={t('lobby.hint1')} sub={t('lobby.hint2')} />{/if}
   </section>
 
   <div class="panel">
@@ -339,8 +340,8 @@
       </div>
     {:else}
       <div class="actions">
-        <button class="btn solid big" type="button" onclick={scramble} disabled={status === 'scrambling'}>{t('lobby.scramble')}</button>
-        <button class="btn big" type="button" onclick={busy ? stopAll : solveIt} disabled={(status === 'solved' && !busy) || status === 'scrambling'}>{busy && status !== 'scrambling' ? t('lobby.stop') : t('lobby.solveIt')}</button>
+        <button class="btn solid big" type="button" onclick={scramble} disabled={no3d || status === 'scrambling'}>{t('lobby.scramble')}</button>
+        <button class="btn big" type="button" onclick={busy ? stopAll : solveIt} disabled={no3d || (status === 'solved' && !busy) || status === 'scrambling'}>{busy && status !== 'scrambling' ? t('lobby.stop') : t('lobby.solveIt')}</button>
       </div>
       {#if n === 3 && status !== 'solved' && !busy}
         <button class="teachme" type="button" onclick={startTeach}><Icon name="learn" size={16} />{t('lobby.teach')}</button>

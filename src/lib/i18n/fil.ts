@@ -32,6 +32,7 @@ export const fil: Partial<Record<Key, string>> = {
   'lobby.puzzle': 'Puzzle', 'lobby.settings': 'Settings', 'lobby.teach': 'Turuan mo ako',
   'lobby.solved': 'Lutas na', 'lobby.scrambled': 'Na-scramble · paikutin ang isang layer para magsimula', 'lobby.ready': 'I-swipe ang isang layer, i-drag sa paligid para tumingin',
   'lobby.thinking': 'Naghahanap ng solusyon…', 'lobby.playing': 'Pinapakita ang solusyon', 'lobby.moves': '{n} galaw',
+  'lobby.no3d': 'Hindi kaya ng browser na ito ang 3D, kaya hindi maiikot dito ang cube. Gumagana pa rin ang timer at mga aralin.',
   'lobby.rewind': 'Wala pang solver ang malalaking cube, kaya ibinabalik nito ang mga galaw mo nang pabaligtad.',
   'lobby.empty': 'Dito lalabas ang mga galaw mo', 'lobby.best': 'best',
   'lobby.hint1': 'I-swipe ang isang hanay para paikutin ito.', 'lobby.hint2': 'I-drag sa bakanteng espasyo para ikutin ang buong cube.',

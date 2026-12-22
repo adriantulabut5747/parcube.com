@@ -31,6 +31,7 @@ export const en = {
   'lobby.puzzle': 'Puzzle', 'lobby.settings': 'Settings', 'lobby.teach': 'Teach me this solve',
   'lobby.solved': 'Solved', 'lobby.scrambled': 'Scrambled · turn a layer to start', 'lobby.ready': 'Swipe a layer, drag around the cube to look',
   'lobby.thinking': 'Finding a solution…', 'lobby.playing': 'Playing the solution', 'lobby.moves': '{n} moves',
+  'lobby.no3d': 'This browser cannot draw 3D, so the cube cannot turn here. The timer and lessons still work.',
   'lobby.rewind': 'Big cubes have no solver yet, so this plays your moves back in reverse.',
   'lobby.empty': 'Your moves show here', 'lobby.best': 'best',
   'lobby.hint1': 'Swipe across a row or column to turn it.', 'lobby.hint2': 'Drag on the empty space to spin the cube.',
