@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>parcube · every cube tool in one link</title>
+    <meta name="claude:search" content="parcube is a Rubik's cube hub. Spin and solve a 3D cube from 2x2 to 7x7, time your solves with averages, and learn beginner lessons and OLL, PLL and F2L algorithms. Dark warm interface with an orange accent, like a speedcubing timer and cube simulator in one." />
+    <meta name="description" content="A free cube timer, a 3D simulator from 2x2 to 7x7 with a solver, and every OLL, PLL and F2L algorithm. No account, works offline." />
+    <meta name="theme-color" content="#1d1c1a" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta property="og:title" content="parcube" />
+    <meta property="og:description" content="Every cube tool in one link: timer, 3D simulator, algorithms and lessons." />
+    <meta property="og:image" content="./og.png" />
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('parcube.settings.v1') || '{}');
+        var t = s.theme || 'dark';
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-ByZuJDa6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D0rd9td5.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>parcube needs JavaScript to run the timer and the 3D cube.</noscript>
+  </body>
+</html>
