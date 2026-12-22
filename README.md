@@ -29,7 +29,11 @@ npm run build    # site in dist/
 
 `npm run build` first runs `scripts/icons.mjs`, which draws any missing icon or share picture in `public/`.
 
-## Put it online with Cloudflare Pages
+## Put it online with GitHub Pages
+
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes `dist/` to the `gh-pages` branch. GitHub Pages serves that branch at https://adriantulabut5747.github.io/parcube.com/ (Settings, Pages, source: deploy from the `gh-pages` branch, root folder). The site uses relative paths and hash routes, so it works under that subfolder.
+
+## Or put it online with Cloudflare Pages
 
 1. In Cloudflare, Workers and Pages, Create, Pages, Connect to Git, pick this repo.
 2. Build command `npm run build`, output folder `dist`, Node 22.
