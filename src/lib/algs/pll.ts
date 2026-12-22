@@ -1,0 +1,25 @@
+import type { AlgCase } from './types';
+// Permutation of the last layer, 21 cases. Main algorithm first.
+export const PLL: AlgCase[] = [
+  { id: 'aa', name: 'Aa perm', group: 'corners', alg: "x R' U R' D2 R U' R' D2 R2 x'" },
+  { id: 'ab', name: 'Ab perm', group: 'corners', alg: "x R2 D2 R U R' D2 R U' R x'" },
+  { id: 'e', name: 'E perm', group: 'corners', alg: "x' R U' R' D R U R' D' R U R' D R U' R' D' x" },
+  { id: 'h', name: 'H perm', group: 'edges', alg: 'M2 U M2 U2 M2 U M2' },
+  { id: 'ua', name: 'Ua perm', group: 'edges', alg: "M2 U M U2 M' U M2" },
+  { id: 'ub', name: 'Ub perm', group: 'edges', alg: "M2 U' M U2 M' U' M2" },
+  { id: 'z', name: 'Z perm', group: 'edges', alg: "M' U M2 U M2 U M' U2 M2" },
+  { id: 't', name: 'T perm', group: 'adjacent', alg: "R U R' U' R' F R2 U' R' U' R U R' F'" },
+  { id: 'f', name: 'F perm', group: 'adjacent', alg: "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R" },
+  { id: 'ja', name: 'Ja perm', group: 'adjacent', alg: "R' U L' U2 R U' R' U2 R L" },
+  { id: 'jb', name: 'Jb perm', group: 'adjacent', alg: "R U R' F' R U R' U' R' F R2 U' R'" },
+  { id: 'ra', name: 'Ra perm', group: 'adjacent', alg: "R U' R' U' R U R D R' U' R D' R' U2 R'" },
+  { id: 'rb', name: 'Rb perm', group: 'adjacent', alg: "R2 F R U R U' R' F' R U2 R' U2 R" },
+  { id: 'v', name: 'V perm', group: 'diagonal', alg: "R' U R' U' y R' F' R2 U' R' U R' F R F" },
+  { id: 'y', name: 'Y perm', group: 'diagonal', alg: "F R U' R' U' R U R' F' R U R' U' R' F R F'" },
+  { id: 'na', name: 'Na perm', group: 'diagonal', alg: "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'" },
+  { id: 'nb', name: 'Nb perm', group: 'diagonal', alg: "R' U R U' R' F' U' F R U R' F R' F' R U' R" },
+  { id: 'ga', name: 'Ga perm', group: 'g', alg: "R2 U R' U R' U' R U' R2 U' D R' U R D'" },
+  { id: 'gb', name: 'Gb perm', group: 'g', alg: "R' U' R U D' R2 U R' U R U' R U' R2 D" },
+  { id: 'gc', name: 'Gc perm', group: 'g', alg: "R2 U' R U' R U R' U R2 U D' R U' R' D" },
+  { id: 'gd', name: 'Gd perm', group: 'g', alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'" },
+];

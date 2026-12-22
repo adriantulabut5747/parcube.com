@@ -1,0 +1,37 @@
+{
+  "name": "parcube",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every cube tool in one link: timer, 3D simulator, algorithms and lessons.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adriantulabut5747/parcube.com.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/icons.mjs && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "cubing": "^0.66.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/three": "^0.188.0",
+    "fake-indexeddb": "^6.2.9",
+    "playwright": "^1.66.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
