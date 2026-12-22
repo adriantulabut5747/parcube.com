@@ -61,7 +61,7 @@
 
 <div class="player">
   <div class="stage">
-    <Cube3D {label} turnable={false} {colorMap} {greyed} {onView} sound={true} />
+    <Cube3D {label} cube={start()} turnable={false} {colorMap} {greyed} {onView} sound={true} />
   </div>
   {#if moves.length}
     <div class="moves mono" aria-hidden="true">

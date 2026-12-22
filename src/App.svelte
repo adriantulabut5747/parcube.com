@@ -57,7 +57,7 @@
 
 {#if wide}<Nav {page} {isLobby} />{/if}
 
-<main class:lobby={isLobby}>
+<main class:lobby={isLobby} class:pill={!wide && !isLobby && page !== 'timer'}>
   {#key route.parts.join('/')}
     {#if showLanding || page === 'home'}<Home />
     {:else if isLobby}<Lobby {wide} />
@@ -77,4 +77,6 @@
 <style>
   main { min-height: 100dvh; }
   main.lobby { min-height: 0; }
+  /* room under the content so the floating Back to the cube button never covers it */
+  main.pill { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 </style>

@@ -65,7 +65,7 @@ export const en = {
   'learn.path': 'Your path', 'learn.nextUp': 'Next: {name}', 'learn.seeAll': 'See all {n} cases',
   'learn.tutorial': 'Tutorial · {n} steps', 'learn.firstSolve': 'Solve your first cube, step by step',
   'learn.practise': 'Practise on the 3D cube', 'learn.start': 'Start', 'learn.continue': 'Continue',
-  'learn.set.pll': 'PLL', 'learn.set.oll': 'OLL', 'learn.set.f2l': 'F2L', 'learn.set.2lll': 'Two-look last layer',
+  'learn.set.pll': 'PLL', 'learn.set.oll': 'OLL', 'learn.set.f2l': 'F2L', 'learn.set.2lll': '2-look OLL and PLL',
   'learn.setD.pll': 'Move the last layer pieces into place', 'learn.setD.oll': 'Turn the whole top yellow in one look',
   'learn.setD.f2l': 'Pair a corner and an edge, then slot them', 'learn.setD.2lll': 'Sixteen algorithms for a full last layer',
   'learn.allDone': 'Everything learned. Time to get fast.', 'learn.case': 'Case', 'learn.yellowUp': 'Yellow on top, green in front',

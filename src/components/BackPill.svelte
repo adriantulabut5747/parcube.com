@@ -8,7 +8,7 @@
 
 <style>
   .back {
-    position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30;
+    position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 30;
     height: 52px; padding: 0 22px 0 16px; border-radius: 999px;
     background: var(--card-glass); border: 1px solid var(--line);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
@@ -17,5 +17,5 @@
     transition: transform var(--fast) var(--ease);
     animation: rise var(--slow) var(--ease) both;
   }
-  .back:active { transform: translateX(-50%) scale(0.96); }
+  .back:active { transform: scale(0.96); }
 </style>

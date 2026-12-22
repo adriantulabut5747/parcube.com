@@ -30,11 +30,11 @@
 
   <section class="card pathcard">
     <div class="ph"><span>{t('learn.path')}</span>{#if next}<a class="accent small" href={href(next.to)}>{t('learn.nextUp', { name: next.name })}</a>{:else}<span class="accent small">{t('learn.allDone')}</span>{/if}</div>
-    {#each path as p}
+    {#each path as p, i}
       {@const pct = p.total ? (p.done / p.total) * 100 : 0}
       <a class="pi" href={href(p.to)}>
         <span class="mark" class:full={p.done === p.total} class:part={p.done > 0 && p.done < p.total}>
-          {#if p.done === p.total}<Icon name="check" size={14} stroke={2.4} />{:else}{Math.round(pct)}{/if}
+          {#if p.done === p.total}<Icon name="check" size={14} stroke={2.4} />{:else}{i + 1}{/if}
         </span>
         <span class="pn"><span class="name">{p.name}</span><span class="bar"><span style="width: {pct}%"></span></span></span>
         <span class="cnt muted mono">{p.done}/{p.total}</span>
