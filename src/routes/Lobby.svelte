@@ -128,7 +128,12 @@
         solution = res.moves ? res.moves.split(/\s+/).filter(Boolean) : [];
         await playSolution(220);
       } catch {
-        status = 'free';
+        // solver unavailable: rewind the moves instead
+        if (status !== 'thinking') return;
+        solution = mergeMoves([...trail].reverse().map(invertMove)).map(moveToString);
+        if (!solution.length) { status = 'free'; return; }
+        status = 'rewinding';
+        await playSolution(Math.max(40, Math.min(160, 6000 / Math.max(1, solution.length))));
       }
     } else {
       note = t('lobby.rewind');

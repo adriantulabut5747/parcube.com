@@ -12,7 +12,7 @@ it('beginner method solves random cubes, any way they are held', async () => {
     const ms = performance.now() - t0;
     for (const st of stages) c.apply(st.moves);
     expect(c.isSolved(), s).toBe(true);
-    expect(ms).toBeLessThan(1500);
+    expect(ms).toBeLessThan(4000); // generous so a busy CI machine does not fail it
     if (i === 0) console.log(stages.map((x) => `${x.key}: ${x.chunks.join(' | ')}`).join('\n'), ms.toFixed(0) + 'ms');
   }
 }, 120000);

@@ -9,7 +9,8 @@
   import { t } from '../lib/i18n';
   import { href } from '../lib/router.svelte';
   import { settings } from '../lib/settings.svelte';
-  import { Cube } from '../lib/cube/model';
+  import { Cube, moveToString } from '../lib/cube/model';
+  import { randomMoves } from '../lib/cube/random';
   import { listSolves, putSolve, deleteSolve, newId } from '../lib/timer/db';
   import { averageOf, best, format, formatSolve, mean, type Solve, type Penalty } from '../lib/timer/stats';
   import { chime } from '../lib/sound';
@@ -47,8 +48,13 @@
   }
 
   async function makeScramble(n: number) {
-    const { scramble: gen } = await import('../lib/cube/solve');
-    return gen(n);
+    try {
+      const { scramble: gen } = await import('../lib/cube/solve');
+      return await gen(n);
+    } catch {
+      // the official scrambler could not load (blocked WebAssembly, old browser): fall back to random moves
+      return randomMoves(n).map(moveToString).join(' ');
+    }
   }
 
   async function newScramble() {
